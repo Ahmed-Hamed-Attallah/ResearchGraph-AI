@@ -1,0 +1,1 @@
+"""HTTP routers. Health probes live at root; business routes under /api/v1."""

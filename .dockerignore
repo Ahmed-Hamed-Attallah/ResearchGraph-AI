@@ -1,0 +1,58 @@
+# Never ship secrets or local env into images
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# VCS / CI
+.git/
+.gitignore
+.github/
+
+# Python artifacts & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Tests & docs are not needed in the runtime image
+tests/
+frontend/tests/
+docs/
+*.md
+!README.md
+
+# Runtime data & logs (mount volumes instead; free tiers have ephemeral disks)
+logs/
+data/
+models/
+.cache/
+
+# Frontend: rebuild inside the image, never copy local artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+
+# Docker / IDE / OS
+docker/volumes/
+neo4j-data/
+Dockerfile*
+docker-compose*.yml
+.idea/
+.vscode/
+.DS_Store
