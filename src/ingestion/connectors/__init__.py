@@ -1,0 +1,1 @@
+"""External research source connectors. One shared interface, bounded I/O."""

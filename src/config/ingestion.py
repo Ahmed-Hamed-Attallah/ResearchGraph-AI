@@ -91,10 +91,10 @@ class ExternalAPISettings(EnvSettings):
 
 class ChunkingSettings(EnvSettings):
     strategy: ChunkingStrategy = Field(default=ChunkingStrategy.SEMANTIC, validation_alias="CHUNKING_STRATEGY")
-    chunk_size: int = Field(default=500, ge=50, le=8192)
+    chunk_size: int = Field(default=500, ge=10, le=8192)
     chunk_overlap: int = Field(default=80, ge=0)
     chunk_min_size: int = Field(default=100, ge=1)
-    chunk_max_size: int = Field(default=1000, ge=50)
+    chunk_max_size: int = Field(default=1000, ge=10)
     chunk_quality_gate_enabled: bool = True
     chunk_quality_min_score: float = Field(default=0.5, ge=0.0, le=1.0)
 

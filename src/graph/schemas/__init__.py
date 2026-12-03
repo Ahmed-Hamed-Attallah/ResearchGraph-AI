@@ -1,0 +1,1 @@
+"""Graph schema contracts: labels, relationship types, constraints."""

@@ -15,7 +15,7 @@ class EmbeddingSettings(EnvSettings):
     model: str = "intfloat/multilingual-e5-base"
     device: ComputeDevice = ComputeDevice.CPU
     batch_size: int = Field(default=16, ge=1, le=256)
-    dimension: int = Field(default=768, ge=8, le=4096)
+    dimension: int = Field(default=768, ge=2, le=4096)
     normalize: bool = True
     query_prefix: str = "query:"
     document_prefix: str = "passage:"

@@ -1,0 +1,1 @@
+"""Domain schemas (Pydantic v2). API response contracts live in api/schemas.py."""

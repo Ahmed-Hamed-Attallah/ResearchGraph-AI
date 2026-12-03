@@ -1,0 +1,1 @@
+"""Multilingual embeddings. Heavy ML imports are lazy and optional (ml extra)."""

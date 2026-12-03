@@ -74,3 +74,30 @@ class ServiceUnavailableError(AppError):
     status_code: ClassVar[int] = 503
     code: ClassVar[str] = "service_unavailable"
     default_message: ClassVar[str] = "Service temporarily unavailable."
+
+
+class UpstreamError(AppError):
+    """Retryable upstream failure (5xx, exhausted network retries)."""
+
+    status_code: ClassVar[int] = 502
+    code: ClassVar[str] = "upstream_error"
+    default_message: ClassVar[str] = "An upstream source failed."
+
+
+class SourceError(AppError):
+    """Non-retryable source rejection (4xx other than 429)."""
+
+    status_code: ClassVar[int] = 502
+    code: ClassVar[str] = "source_error"
+    default_message: ClassVar[str] = "The external source rejected the request."
+
+
+class SourceRateLimited(UpstreamError):
+    """429 from a source; carries Retry-After seconds when provided."""
+
+    code: ClassVar[str] = "source_rate_limited"
+    default_message: ClassVar[str] = "The external source rate-limited the request."
+
+    def __init__(self, message: str | None = None, *, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after

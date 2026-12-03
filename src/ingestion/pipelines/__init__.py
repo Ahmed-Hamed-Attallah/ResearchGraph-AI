@@ -1,0 +1,1 @@
+"""Ingestion pipelines: durable workflows, never FastAPI BackgroundTasks."""

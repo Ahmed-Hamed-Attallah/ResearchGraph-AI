@@ -68,3 +68,7 @@ neo4j-data/
 *.swp
 .DS_Store
 Thumbs.db
+
+# ---------- Secrets / txt ----------
+*.txt
+secrets/*.txt

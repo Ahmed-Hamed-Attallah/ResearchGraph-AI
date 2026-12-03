@@ -1,0 +1,1 @@
+"""Raw/processed payload storage for provenance and replay."""

@@ -1,0 +1,1 @@
+"""Command-line entry points. Typer wrapper is optional; argparse keeps deps light."""

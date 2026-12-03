@@ -1,0 +1,1 @@
+"""Shared utilities. No business logic, no I/O side effects at import."""
